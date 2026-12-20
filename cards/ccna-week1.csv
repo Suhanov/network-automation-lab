@@ -1,0 +1,21 @@
+front;back
+Switch: collision domains?;One per port
+Switch: broadcast domains?;One per VLAN
+802.1Q;VLAN tag on trunk links
+Native VLAN;The untagged VLAN on a trunk (default 1)
+STP root bridge;Lowest bridge ID (priority, then MAC)
+STP states;Blocking → Listening → Learning → Forwarding
+/24 hosts;254
+/25 hosts;126
+/26 hosts;62
+/27 hosts;30
+/28 hosts;14
+/29 hosts;6
+/30 hosts;2
+ARP;IP → MAC
+AD connected / static;0 / 1
+AD eBGP / EIGRP / OSPF / RIP / iBGP;20 / 90 / 110 / 120 / 200
+OSPF protocol number;IP 89
+BGP port;TCP 179
+OSPF backbone;Area 0
+ABR vs ASBR;ABR joins areas · ASBR joins other protocols

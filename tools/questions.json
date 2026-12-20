@@ -1,0 +1,242 @@
+[
+ {
+  "week": 1,
+  "q": "Which device separates collision domains but NOT broadcast domains?",
+  "options": [
+   "Hub",
+   "Switch",
+   "Router",
+   "Firewall"
+  ],
+  "answer": 1,
+  "why": "A switch: each port is its own collision domain, but one VLAN = one broadcast domain."
+ },
+ {
+  "week": 1,
+  "q": "Which OSI layer uses MAC addresses?",
+  "options": [
+   "Layer 1",
+   "Layer 2",
+   "Layer 3",
+   "Layer 4"
+  ],
+  "answer": 1,
+  "why": "Layer 2 (data link) = MAC. Layer 3 = IP."
+ },
+ {
+  "week": 1,
+  "q": "A trunk port carries...",
+  "options": [
+   "One VLAN only",
+   "Many VLANs, tagged with 802.1Q",
+   "Only the native VLAN",
+   "Only voice traffic"
+  ],
+  "answer": 1,
+  "why": "Trunks tag frames with 802.1Q so many VLANs share one link. The native VLAN goes untagged."
+ },
+ {
+  "week": 1,
+  "q": "Which STP port state forwards frames?",
+  "options": [
+   "Blocking",
+   "Listening",
+   "Learning",
+   "Forwarding"
+  ],
+  "answer": 3,
+  "why": "Only Forwarding sends user frames. Learning only fills the MAC table."
+ },
+ {
+  "week": 1,
+  "q": "The STP root bridge is the switch with...",
+  "options": [
+   "Highest priority",
+   "Lowest bridge ID",
+   "Most ports",
+   "Fastest links"
+  ],
+  "answer": 1,
+  "why": "Lowest bridge ID wins (priority first, then lowest MAC)."
+ },
+ {
+  "week": 1,
+  "q": "Default VLAN on a Cisco switch?",
+  "options": [
+   "VLAN 0",
+   "VLAN 1",
+   "VLAN 10",
+   "VLAN 1002"
+  ],
+  "answer": 1,
+  "why": "All ports start in VLAN 1."
+ },
+ {
+  "week": 1,
+  "q": "Usable hosts in a /26?",
+  "options": [
+   "30",
+   "62",
+   "64",
+   "126"
+  ],
+  "answer": 1,
+  "why": "/26 = 64 addresses − network − broadcast = 62."
+ },
+ {
+  "week": 1,
+  "q": "Which protocol builds the IP-to-MAC table?",
+  "options": [
+   "DNS",
+   "DHCP",
+   "ARP",
+   "ICMP"
+  ],
+  "answer": 2,
+  "why": "ARP asks: who has this IP? Tell me your MAC."
+ },
+ {
+  "week": 2,
+  "q": "OSPF administrative distance?",
+  "options": [
+   "90",
+   "100",
+   "110",
+   "120"
+  ],
+  "answer": 2,
+  "why": "OSPF = 110. EIGRP = 90, RIP = 120, static = 1, eBGP = 20."
+ },
+ {
+  "week": 2,
+  "q": "OSPF neighbours on a broadcast link become FULL only with...",
+  "options": [
+   "Every router",
+   "The DR and BDR",
+   "The ABR",
+   "The ASBR"
+  ],
+  "answer": 1,
+  "why": "On Ethernet, DROthers stay in 2-WAY with each other; FULL only with DR and BDR."
+ },
+ {
+  "week": 2,
+  "q": "Which must MATCH for two routers to become OSPF neighbours?",
+  "options": [
+   "Router ID",
+   "Hello/dead timers and area",
+   "Hostname",
+   "Interface cost"
+  ],
+  "answer": 1,
+  "why": "Area, subnet, hello/dead timers, authentication and MTU must match. Router IDs must be DIFFERENT."
+ },
+ {
+  "week": 2,
+  "q": "OSPF cost is based on...",
+  "options": [
+   "Hop count",
+   "Bandwidth",
+   "Delay",
+   "Load"
+  ],
+  "answer": 1,
+  "why": "Cost = reference bandwidth / interface bandwidth."
+ },
+ {
+  "week": 2,
+  "q": "Backbone area in OSPF?",
+  "options": [
+   "Area 1",
+   "Area 0",
+   "Area 255",
+   "Any area"
+  ],
+  "answer": 1,
+  "why": "Area 0. All other areas must touch it."
+ },
+ {
+  "week": 2,
+  "q": "Which router connects two OSPF areas?",
+  "options": [
+   "DR",
+   "ASBR",
+   "ABR",
+   "BDR"
+  ],
+  "answer": 2,
+  "why": "ABR = Area Border Router. ASBR connects to OUTSIDE (other protocols)."
+ },
+ {
+  "week": 2,
+  "q": "Default route written in IOS?",
+  "options": [
+   "ip route 0.0.0.0 0.0.0.0 <next-hop>",
+   "ip route default",
+   "route add 0/0",
+   "ip default-network all"
+  ],
+  "answer": 0,
+  "why": "0.0.0.0 0.0.0.0 = match everything."
+ },
+ {
+  "week": 2,
+  "q": "Router ID chosen when not configured?",
+  "options": [
+   "Lowest interface IP",
+   "Highest loopback IP, else highest active interface IP",
+   "MAC address",
+   "Random"
+  ],
+  "answer": 1,
+  "why": "Manual first; then highest loopback IP; then highest active interface IP."
+ },
+ {
+  "week": 3,
+  "q": "eBGP administrative distance?",
+  "options": [
+   "20",
+   "110",
+   "170",
+   "200"
+  ],
+  "answer": 0,
+  "why": "eBGP = 20, iBGP = 200."
+ },
+ {
+  "week": 3,
+  "q": "BGP uses which transport?",
+  "options": [
+   "UDP 179",
+   "TCP 179",
+   "TCP 22",
+   "IP protocol 89"
+  ],
+  "answer": 1,
+  "why": "BGP = TCP 179. OSPF = IP protocol 89."
+ },
+ {
+  "week": 3,
+  "q": "Ansible connects to network devices mostly via...",
+  "options": [
+   "An agent on the device",
+   "SSH (or an API), agentless",
+   "SNMP traps",
+   "Telnet only"
+  ],
+  "answer": 1,
+  "why": "Ansible is agentless: SSH or APIs."
+ },
+ {
+  "week": 3,
+  "q": "JSON data: which is valid?",
+  "options": [
+   "{name: r1}",
+   "{'name': 'r1'}",
+   "{\"name\": \"r1\"}",
+   "<name>r1</name>"
+  ],
+  "answer": 2,
+  "why": "JSON needs double quotes. The last one is XML."
+ }
+]

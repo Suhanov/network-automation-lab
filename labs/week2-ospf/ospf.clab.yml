@@ -1,0 +1,20 @@
+# 4 FRR routers in a square. Start: sudo containerlab deploy   Stop: sudo containerlab destroy
+name: ospf
+topology:
+  defaults:
+    kind: linux
+    image: quay.io/frrouting/frr:10.2.1
+  nodes:
+    r1:
+      binds: [configs/r1/frr.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons]
+    r2:
+      binds: [configs/r2/frr.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons]
+    r3:
+      binds: [configs/r3/frr.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons]
+    r4:
+      binds: [configs/r4/frr.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons]
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]   # 10.0.12.0/30
+    - endpoints: ["r2:eth2", "r3:eth1"]   # 10.0.23.0/30
+    - endpoints: ["r3:eth2", "r4:eth1"]   # 10.0.34.0/30
+    - endpoints: ["r4:eth2", "r1:eth2"]   # 10.0.14.0/30
